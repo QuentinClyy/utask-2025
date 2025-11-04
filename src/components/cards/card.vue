@@ -9,9 +9,9 @@
     v-else
     class="w-60 relative rounded-xl border-2 p-3 shadow-sm"
     :class="{
-      'border-green-500': card.priority === 3,
+      'border-green-500': card.priority === 1,
       'border-orange-400': card.priority === 2,
-      'border-red-500': card.priority === 1,
+      'border-red-500': card.priority === 3,
       'border-gray-200/60': !card.priority,
     }"
   >

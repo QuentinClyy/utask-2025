@@ -12,7 +12,7 @@
     <h2 class="flex items-center justify-center text-lg font-bold text-gray-900 dark:text-white">
       {{ column.name }}
     </h2>
-    <card v-for="card in cards" :key="card" :card="card" :isAddButton="false" />
+    <card v-for="card in cardsOrdered" :key="card" :card="card" :isAddButton="false" />
     <card :isAddButton="true" />
   </div>
 </template>

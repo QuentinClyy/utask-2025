@@ -33,6 +33,11 @@ export default {
       deep: true,
     },
   },
+  computed: {
+    cardsOrdered() {
+      return this.cards.sort((a, b) => b.priority - a.priority)
+    },
+  },
   methods: {
     init() {},
     async fetchCards() {
