@@ -16,7 +16,7 @@ export default {
   },
   data() {
     return {
-      board: null,
+      board: {},
       columns: [],
     }
   },
