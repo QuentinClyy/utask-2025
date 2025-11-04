@@ -35,7 +35,18 @@ export default {
   },
   computed: {
     cardsOrdered() {
-      return this.cards.sort((a, b) => b.priority - a.priority)
+      return this.cards.sort((a, b) => {
+        const priorityDiff = b.priority - a.priority
+
+        if (priorityDiff !== 0) {
+          return priorityDiff
+        }
+
+        const dateA = new Date(a.dueDate).getTime()
+        const dateB = new Date(b.dueDate).getTime()
+
+        return dateA - dateB
+      })
     },
   },
   methods: {
