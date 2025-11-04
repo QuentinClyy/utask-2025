@@ -1,15 +1,6 @@
 <script>
-import { defineComponent, ref } from 'vue' // Import 'ref' for button state
-import Board from '@/components/board/board.vue'
-
-export default defineComponent({
-  components: { Board },
-  setup() {
-    // State to manage the visibility of the mobile filter menu
-    const isFilterOpen = ref(false)
-    return { isFilterOpen }
-  },
-})
+import home from '@/pages/home/home'
+export default home
 </script>
 
 <template>
@@ -17,44 +8,34 @@ export default defineComponent({
     <div class="mx-auto max-w-none px-4 sm:px-6 lg:px-16 xl:px-24 2xl:px-32 py-10">
       <div class="mb-4 lg:hidden">
         <button
-          @click="isFilterOpen = !isFilterOpen"
+          @click="isBoardListOpen = !isBoardListOpen"
           class="w-full py-3 px-4 bg-white/70 dark:bg-zinc-800/70 border border-gray-200/60 dark:border-zinc-700 rounded-xl font-semibold text-zinc-900 dark:text-white shadow-sm"
         >
-          {{ isFilterOpen ? 'Hide Filters' : 'Show Filters' }}
+          {{ isBoardListOpen ? 'Hide Filters' : 'Show Filters' }}
         </button>
       </div>
 
-      <div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-5 items-stretch">
         <aside
-          :class="[isFilterOpen ? 'block' : 'hidden', 'lg:block']"
-          class="lg:col-span-1 p-6 relative rounded-3xl border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800 shadow-sm self-start order-2 lg:order-none"
+          :class="[isBoardListOpen ? 'block' : 'hidden', 'lg:block']"
+          class="lg:col-span-1 p-6 relative rounded-3xl border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800 shadow-sm min-h-full order-2 lg:order-none"
         >
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold text-zinc-900 dark:text-white">Filters</h2>
-          </div>
-          <div class="my-2 flex items-center">
-            <span class="pr-2 font-semibold text-zinc-800 dark:text-zinc-200"> Open now: </span>
-          </div>
-          <div class="my-2 flex items-center">
-            <span class="pr-2 font-semibold text-zinc-800 dark:text-zinc-200">
-              Show favorites:
-            </span>
-          </div>
-          <div class="my-2">
-            <h3 class="font-semibold text-zinc-800 dark:text-zinc-200">Rating</h3>
-          </div>
-          <div class="mt-2 mb-6">
-            <h3 class="font-semibold text-zinc-800 dark:text-zinc-200">Price Range</h3>
-            <div class="my-2 flex flex-wrap gap-2"></div>
-            <div>
-              <h3 class="font-semibold text-zinc-800 dark:text-zinc-200">Genres</h3>
-              <div class="mt-2 flex flex-wrap gap-2"></div>
-            </div>
+          <div class="flex flex-col items-center justify-between gap-3">
+            <h2 class="mb-3 text-xl font-bold text-zinc-900 dark:text-white">My Boards</h2>
+            <button
+              class="w-full font-medium text-gray-900 dark:text-white rounded-xl border border-gray-200/60 bg-white/60 px-6 py-3 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:bg-gray-100/50 dark:hover:bg-zinc-700/50 cursor-pointer"
+              v-for="board in boards"
+              :key="board"
+              @click="selectedBoardId = board.id"
+            >
+              {{ board.name }}
+            </button>
+            <add-button :class="'w-full'" text="Add a board" />
           </div>
         </aside>
 
         <board
-          :boardId="'690a3ebc4ce07892404d01eb'"
+          :boardId="selectedBoardId"
           class="col-span-1 lg:col-span-4 order-1 lg:order-none"
         ></board>
       </div>

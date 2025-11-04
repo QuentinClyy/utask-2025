@@ -10,4 +10,10 @@ export class BoardsService {
 
     return await response.json()
   }
+
+  async getBoardsByUserId(userId: string) {
+    const response = await fetch(`${this.baseURL}/user/${userId}`, {})
+
+    return await response.json()
+  }
 }

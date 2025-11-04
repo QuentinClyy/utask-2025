@@ -3,7 +3,7 @@
     v-if="isAddButton"
     class="flex flex-col gap-3 relative rounded-xl shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
   >
-    <add-button :text="'Add a column'" />
+    <add-button :class="'w-60'" :text="'Add a column'" />
   </div>
   <div
     v-else

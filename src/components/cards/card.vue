@@ -3,7 +3,7 @@
     v-if="isAddButton"
     class="w-50 relative rounded-xl bg-white/60 shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
   >
-    <add-button :text="'Add a card'" />
+    <add-button :class="'w-60'" :text="'Add a card'" />
   </div>
   <div
     v-else

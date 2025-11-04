@@ -10,7 +10,6 @@ export default {
   components: { Column },
   props: {
     boardId: {
-      type: String,
       required: true,
     },
   },
@@ -20,8 +19,15 @@ export default {
       columns: [],
     }
   },
-  mounted() {
-    this.init()
+  watch: {
+    boardId: {
+      handler(newBoardId) {
+        if (newBoardId) {
+          this.init()
+        }
+      },
+      immediate: true,
+    },
   },
   methods: {
     init() {
@@ -29,6 +35,7 @@ export default {
       this.fetchColumns()
     },
     async fetchBoard() {
+      if (!this.boardId) return
       let data
 
       try {
@@ -39,6 +46,7 @@ export default {
       this.board = data.data
     },
     async fetchColumns() {
+      if (!this.boardId) return
       let data
 
       try {
