@@ -46,14 +46,14 @@ export default defineComponent({
     cancelNewBoard() {
       this.isCreatingNewBoard = false
     },
-    async submitNewBoard(boardName, boardDescription) {
-      if (!boardName) {
+    async submitNewBoard(payload) {
+      if (!payload) {
         this.isCreatingNewBoard = false
         return
       }
 
       try {
-        const data = await boardService.createBoard(boardName, boardDescription, this.userId)
+        const data = await boardService.createBoard(payload, this.userId)
 
         this.boards.push(data.data)
 

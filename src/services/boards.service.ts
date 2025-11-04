@@ -17,15 +17,14 @@ export class BoardsService {
     return await response.json()
   }
 
-  async createBoard(boardName: string, boardDescription: string, userId: string) {
+  async createBoard(payload, userId: string) {
     const response = await fetch(`${this.baseURL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        name: boardName,
-        description: boardDescription,
+        ...payload,
         userId: userId,
       }),
     })
@@ -38,8 +37,6 @@ export class BoardsService {
   }
 
   async deleteBoardById(boardId: string) {
-    console.log(`Deleting board: ${boardId}`)
-
     const response = await fetch(`${this.baseURL}/${boardId}`, {
       method: 'DELETE',
     })

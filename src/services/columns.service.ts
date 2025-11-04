@@ -10,4 +10,35 @@ export class ColumnsService {
 
     return await response.json()
   }
+
+  async createColumn(payload, boardId: string) {
+    const response = await fetch(`${this.baseURL}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...payload,
+        boardId,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to create list: ${response.statusText}`)
+    }
+
+    return await response.json()
+  }
+
+  async deleteColumnById(columnId: string) {
+    const response = await fetch(`${this.baseURL}/${columnId}`, {
+      method: 'DELETE',
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to delete column: ${response.statusText}`)
+    }
+
+    return await response.json()
+  }
 }

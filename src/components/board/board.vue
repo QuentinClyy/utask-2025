@@ -5,7 +5,7 @@
     <div
       class="board rounded-3xl p-4 border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800 min-h-screen overflow-x-auto"
     >
-      <div v-if="!boardId">NO PROJECT</div>
+      <div v-if="!boardId">NO PROJECT SELECTED</div>
       <div v-else>
         <h2 class="px-5 mt-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
           {{ this.board.name }}
@@ -14,8 +14,15 @@
           {{ this.board.description }}
         </p>
         <div class="flex flex-nowrap gap-6">
-          <Column :isAddButton="false" v-for="col in this.columns" :key="col" :column="col" />
-          <Column :isAddButton="true" />
+          <Column
+            :isAddButton="false"
+            v-for="col in this.columns"
+            :key="col"
+            :column="col"
+            :boardId="boardId"
+            @delete="deleteColumn"
+          />
+          <Column :isAddButton="true" :boardId="boardId" @submit="submitNewColumn" />
         </div>
       </div>
     </div>

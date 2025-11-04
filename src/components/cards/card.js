@@ -1,10 +1,13 @@
 import AddButton from '@/components/buttons/add-button.vue'
+import AddComponent from '@/components/add-component/add-component.vue'
+import DeleteButton from '@/components/buttons/delete-button.vue'
 
 const dayFromMs = 1000 * 60 * 60 * 24
 
 export default {
   name: 'card',
-  components: { AddButton },
+  components: { DeleteButton, AddComponent, AddButton },
+  emits: ['submit', 'delete'],
   props: {
     card: {
       type: Object,
@@ -15,6 +18,11 @@ export default {
       required: true,
     },
   },
+  data() {
+    return {
+      isCreatingNewCard: false,
+    }
+  },
   computed: {
     daysDiff() {
       const dueDate = new Date(this.card.dueDate)
@@ -24,5 +32,19 @@ export default {
       return this.daysDiff < 0
     },
   },
-  emits: ['click'],
+  methods: {
+    createNewCard() {
+      this.isCreatingNewCard = true
+    },
+    cancelNewCard() {
+      this.isCreatingNewCard = false
+    },
+    submitNewCard(payload) {
+      this.$emit('submit', payload)
+      this.isCreatingNewCard = false
+    },
+    deleteCard() {
+      this.$emit('delete', this.card.id)
+    },
+  },
 }

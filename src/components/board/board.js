@@ -54,7 +54,29 @@ export default {
       } catch (error) {
         console.error(error)
       }
-      this.columns = data.data
+      this.columns = data.data.reverse()
+    },
+    async submitNewColumn(payload) {
+      if (!payload) return
+
+      try {
+        const data = await columnsService.createColumn(payload, this.boardId)
+
+        this.columns.push(data.data)
+      } catch (error) {
+        console.error(error)
+      }
+    },
+    async deleteColumn(columnId) {
+      if (!confirm('Are you sure you want to delete this column ?')) return
+
+      try {
+        await columnsService.deleteColumnById(columnId)
+
+        this.columns = this.columns.filter((column) => column.id !== columnId)
+      } catch (error) {
+        console.error(error)
+      }
     },
   },
 }

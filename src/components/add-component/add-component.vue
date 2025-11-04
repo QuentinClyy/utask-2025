@@ -4,27 +4,44 @@
   >
     <input
       v-model="newComponentName"
-      @keyup.enter="$emit('submit', newComponentName)"
+      @keyup.enter="handleEnter"
       placeholder="Name"
       class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
     />
     <input
       v-if="withDesc"
       v-model="newComponentDescription"
-      @keyup.enter="$emit('submit', newComponentDescription)"
+      @keyup.enter="handleEnter"
       placeholder="Description"
       class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
     />
+    <div v-if="withCardDetails">
+      <input
+        v-model="newCardDueDate"
+        type="date"
+        @keyup.enter="handleEnter"
+        :min="todayDate"
+        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
+      />
+      <select
+        v-model.number="newCardPriority"
+        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 w-1/2"
+      >
+        <option :value="3">High (3)</option>
+        <option :value="2">Medium (2)</option>
+        <option :value="1">Low (1)</option>
+      </select>
+    </div>
     <div class="flex justify-end gap-2">
       <button
         @click="$emit('cancel')"
-        class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white"
+        class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-white cursor-pointer"
       >
         Cancel
       </button>
       <button
-        @click="$emit('submit', newComponentName, newComponentDescription)"
-        :disabled="!newComponentName || !withDesc || !newComponentDescription"
+        @click="handleSubmit"
+        :disabled="!isValid"
         class="bg-gradient-to-r from-gray-900 to-gray-700 hover:from-gray-800 hover:to-gray-600 hover:shadow-md dark:from-white dark:to-zinc-200 dark:text-gray-900 dark:hover:from-zinc-100 dark:hover:to-zinc-300 cursor-pointer text-white px-3 py-1 text-xs rounded-lg disabled:opacity-50"
       >
         Create
@@ -42,12 +59,61 @@ export default {
       type: Boolean,
       default: false,
     },
+    withCardDetails: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
       newComponentName: '',
       newComponentDescription: '',
+      newCardDueDate: null,
+      newCardPriority: 1,
     }
+  },
+  computed: {
+    todayDate() {
+      return new Date().toISOString().split('T')[0]
+    },
+    isValid() {
+      let valid = !!this.newComponentName
+
+      if (this.withDesc) {
+        valid = valid && !!this.newComponentDescription
+      }
+
+      if (this.withCardDetails) {
+        valid = valid && !!this.newCardDueDate && this.newCardPriority > 0
+      }
+
+      return valid
+    },
+  },
+  methods: {
+    handleEnter() {
+      if (this.isValid) {
+        this.handleSubmit()
+      }
+    },
+    handleSubmit() {
+      if (!this.isValid) return
+
+      const payload = {
+        name: this.newComponentName,
+      }
+
+      if (this.withDesc) {
+        payload.description = this.newComponentDescription
+      }
+
+      if (this.withCardDetails) {
+        payload.dueDate = this.newCardDueDate
+        payload.priority = this.newCardPriority
+      }
+
+      this.$emit('submit', payload)
+    },
   },
 }
 </script>

@@ -1,9 +1,17 @@
 <template>
   <div
     v-if="isAddButton"
-    class="w-50 relative rounded-xl bg-white/60 shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
+    class="w-60 relative rounded-xl bg-white/60 shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
   >
-    <add-button :class="'w-60'" :text="'Add a card'" />
+    <addComponent
+      v-if="isCreatingNewCard"
+      :withDesc="true"
+      :withCardDetails="true"
+      @submit="submitNewCard"
+      @cancel="cancelNewCard"
+    />
+
+    <add-button :class="'w-60'" :text="'Add a card'" @click="createNewCard" />
   </div>
   <div
     v-else
@@ -15,9 +23,12 @@
       'border-gray-200/60': !card.priority,
     }"
   >
-    <h2 class="text-md font-bold text-gray-900 dark:text-white">
-      {{ card.title }}
-    </h2>
+    <div class="flex items-center justify-between">
+      <h2 class="text-md font-bold text-gray-900 dark:text-white">
+        {{ card.title }}
+      </h2>
+      <delete-button @click="deleteCard" />
+    </div>
     <p class="mb-3 text-sm text-gray-500 dark:text-gray-300">
       {{ card.description }}
     </p>

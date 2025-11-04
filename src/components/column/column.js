@@ -1,12 +1,15 @@
 import Card from '@/components/cards/card.vue'
 import AddButton from '@/components/buttons/add-button.vue'
+import AddComponent from '@/components/add-component/add-component.vue'
+import DeleteButton from '@/components/buttons/delete-button.vue'
 import { CardsService } from '@/services/cards.service'
 
 const cardsService = new CardsService()
 
 export default {
   name: 'column',
-  components: { AddButton, Card },
+  components: { DeleteButton, AddComponent, AddButton, Card },
+  emits: ['submit', 'delete'],
   props: {
     column: {
       type: Object,
@@ -20,6 +23,7 @@ export default {
   data() {
     return {
       cards: [],
+      isCreatingNewColumn: false,
     }
   },
   watch: {
@@ -54,12 +58,46 @@ export default {
     async fetchCards() {
       let data
       try {
-        data = await cardsService.getCardsByListId(this.column.id)
+        data = await cardsService.getCardsByColumnId(this.column.id)
       } catch (error) {
         console.error(error)
       }
       this.cards = data.data
     },
+    createNewColumn() {
+      this.isCreatingNewColumn = true
+    },
+    cancelNewColumn() {
+      this.isCreatingNewColumn = false
+    },
+    submitNewColumn(payload) {
+      this.$emit('submit', payload)
+      this.isCreatingNewColumn = false
+    },
+    deleteColumn() {
+      this.$emit('delete', this.column.id)
+    },
+    async submitNewCard(payload) {
+      if (!payload) return
+
+      try {
+        const data = await cardsService.createCard(payload, this.column.id)
+
+        this.cards.push(data.data)
+      } catch (error) {
+        console.error(error)
+      }
+    },
+    async deleteCard(cardId) {
+      if (!confirm('Are you sure you want to delete this card ?')) return
+
+      try {
+        await cardsService.deleteCardById(cardId)
+
+        this.cards = this.cards.filter((card) => card.id !== cardId)
+      } catch (error) {
+        console.error(error)
+      }
+    },
   },
-  emits: ['click'],
 }
