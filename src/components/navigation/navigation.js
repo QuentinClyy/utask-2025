@@ -1,34 +1,52 @@
-import { ref, computed } from 'vue'
+import LoginModal from '@/components/modals/login-modal/login-modal.vue'
+import UserService from '@/services/users.service'
 
-const USER_KEY = 'utask_current_user'
-const _user = ref(null)
+const userService = new UserService()
 
-function loadFromStorage() {
-  try {
-    const raw = localStorage.getItem(USER_KEY)
-    if (raw) _user.value = JSON.parse(raw)
-  } catch {
-    //leave empty
-  }
-}
+export default {
+  name: 'Navigation',
+  components: { LoginModal },
+  data() {
+    return {
+      loginOpen: false,
+      isSubmitting: false,
+      user: null,
+    }
+  },
 
-loadFromStorage()
+  async mounted() {
+    this.user = userService.getCurrentUser()
+  },
 
-function login(username) {
-  const u = { username }
-  localStorage.setItem(USER_KEY, JSON.stringify(u))
-  _user.value = u
-}
+  methods: {
+    openLogin() {
+      this.loginOpen = true
+    },
+    closeLogin() {
+      this.loginOpen = false
+    },
 
-function logout() {
-  localStorage.removeItem(USER_KEY)
-  _user.value = null
-}
+    async onLoginSubmit({ username }) {
+      this.isSubmitting = true
+      try {
+        const me = await userService.login(username)
+        this.user = me
+        this.loginOpen = false
+      } catch (e) {
+        console.error('Login failed: ', e)
+      } finally {
+        this.isSubmitting = false
+      }
+    },
 
-export function useAuth() {
-  return {
-    user: computed(() => _user.value),
-    login,
-    logout,
-  }
+    async onLogout() {
+      try {
+        userService.logout()
+      } catch (e) {
+        console.warn('Logout error (ignored): ', e)
+      } finally {
+        this.user = null
+      }
+    },
+  },
 }
