@@ -1,18 +1,18 @@
 export default class UserService {
   private readonly baseURL: string
-  USER_CACHE_KEY = 'utask_user'
 
   constructor() {
     this.baseURL = import.meta.env.VITE_APP_API_URL + '/users'
   }
 
   async login(username: string) {
-    const cached = localStorage.getItem(this.USER_CACHE_KEY)
+    const cached = localStorage.getItem(username)
     if (cached) {
       try {
+        localStorage.setItem('CurrentUser', cached)
         return JSON.parse(cached)
       } catch {
-        localStorage.removeItem(this.USER_CACHE_KEY)
+        localStorage.removeItem(username)
       }
     }
 
@@ -27,17 +27,18 @@ export default class UserService {
       throw new Error(`Login failed: ${response.status} ${errorText}`)
     }
 
-    const user = await response.json()
-    localStorage.setItem(this.USER_CACHE_KEY, JSON.stringify(user))
-    return user
+    const data = await response.json()
+    localStorage.setItem(username, JSON.stringify(data.data))
+    localStorage.setItem('CurrentUser', JSON.stringify(data.data))
+    return data
   }
 
   logout() {
-    localStorage.removeItem(this.USER_CACHE_KEY)
+    localStorage.removeItem('CurrentUser')
   }
 
   getCurrentUser() {
-    const cached = localStorage.getItem(this.USER_CACHE_KEY)
+    const cached = localStorage.getItem('CurrentUser')
     return cached ? JSON.parse(cached) : null
   }
 }

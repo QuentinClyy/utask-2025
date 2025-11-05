@@ -1,7 +1,8 @@
-<script setup lang="ts"></script>
-
 <template>
-  <div v-if="isOpen" class="fixed inset-0 z-[60] grid place-items-center">
+  <div
+    v-if="isOpen"
+    class="fixed inset-0 z-60 grid place-items-center bg-black/10 backdrop-blur-sm"
+  >
     <div class="absolute inset-0 bg-black/50" @click="closeLogin"></div>
 
     <div
@@ -11,16 +12,16 @@
       aria-label="Login"
     >
       <div
-        class="flex items-center justify-between border-b border-gray-200/70 dark:border-zinc-800 pb-3"
+        class="flex items-center justify-between border-b border-gray-200/70 dark:border-zinc-800"
       >
-        <h2 class="text-base font-semibold text-gray-900 dark:text-zinc-100">Login</h2>
+        <h2 class="mt-2 font-semibold text-gray-900 dark:text-zinc-100">Login</h2>
         <button
-          class="rounded-lg border border-gray-300/80 dark:border-zinc-700 px-2 py-1 text-sm hover:bg-gray-100/50 dark:hover:bg-zinc-800"
+          class="rounded-lg border border-gray-300/80 dark:border-zinc-700 px-1 py-1 text-sm hover:bg-gray-100/50 dark:hover:bg-zinc-800 cursor-pointer"
           @click="closeModal"
           :disabled="isSubmitting"
           aria-label="Close"
         >
-          X
+          <close />
         </button>
       </div>
 
@@ -40,7 +41,7 @@
 
         <button
           type="submit"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 cursor-pointer"
           :disabled="isSubmitting"
         >
           {{ submitting ? 'Signing in_' : 'Sign in' }}
@@ -51,6 +52,6 @@
 </template>
 
 <script>
-import loginModal from './login-modal.js'
+import loginModal from '@/components/modals/login-modal/login-modal'
 export default loginModal
 </script>

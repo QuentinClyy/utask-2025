@@ -1,9 +1,14 @@
 <template>
-  <header class="sticky top-0 z-50 bg-white/80 dark:bg-zing-900/80 backdrop-blur">
+  <header
+    class="sticky top-0 z-50 bg-white/70 dark:bg-gray-500/20 dark:bg-zing-900/80 backdrop-blur"
+  >
     <nav class="w-full px-4 sm:px-6">
-      <div class="flex h-14 items-center justifiy-end">
+      <div class="flex h-14 items-center justify-end space-x-4">
+        <span v-if="user" class="text-md text-zinc-900 dark:text-white cursor-default">
+          {{ user.username }}
+        </span>
         <button
-          class="inline-flex items-center gap-2 rounded-xl border border-gray-300/80 dark:border-zinc-700 px-3 py-1.5 text-sm font-medium hover:bg-gray-100/50 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring focus-visible:ring-indigo-500 text-gray-900 dark:text-zinc-100 cursor-pointer"
+          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gray-900 to-gray-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-gray-800 hover:to-gray-600 hover:shadow-md dark:from-white dark:to-zinc-200 dark:text-gray-900 dark:hover:from-zinc-100 dark:hover:to-zinc-300 cursor-pointer"
           @click="user ? onLogout() : openLogin()"
         >
           {{ user ? 'Logout' : 'Login' }}
@@ -11,12 +16,14 @@
       </div>
     </nav>
 
-    <LoginModal
-      :isOpen="loginOpen"
-      :submitting="isSubmitting"
-      @close="closeLogin"
-      @submit="onLoginSubmit"
-    />
+    <teleport to="body">
+      <LoginModal
+        :isOpen="loginOpen"
+        :submitting="isSubmitting"
+        @close="closeLogin"
+        @submit="onLoginSubmit"
+      />
+    </teleport>
   </header>
 </template>
 

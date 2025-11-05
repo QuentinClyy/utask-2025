@@ -13,11 +13,14 @@ export default {
       user: null,
     }
   },
-
-  async mounted() {
-    this.user = userService.getCurrentUser()
+  watch: {
+    isSubmitting(val) {
+      if (val) this.fetchUser()
+    },
   },
-
+  mounted() {
+    this.fetchUser()
+  },
   methods: {
     openLogin() {
       this.loginOpen = true
@@ -25,7 +28,9 @@ export default {
     closeLogin() {
       this.loginOpen = false
     },
-
+    fetchUser() {
+      this.user = userService.getCurrentUser()
+    },
     async onLoginSubmit({ username }) {
       this.isSubmitting = true
       try {
@@ -37,7 +42,6 @@ export default {
         this.isSubmitting = false
       }
     },
-
     async onLogout() {
       try {
         userService.logout()

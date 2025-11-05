@@ -1,5 +1,8 @@
+import Close from '@/assets/icons/close.vue'
+
 export default {
   name: 'LoginModal',
+  components: { Close },
   props: {
     isOpen: { type: Boolean, required: true },
     isSubmitting: { type: Boolean, default: false },
