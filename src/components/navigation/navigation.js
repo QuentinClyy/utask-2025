@@ -29,8 +29,7 @@ export default {
     async onLoginSubmit({ username }) {
       this.isSubmitting = true
       try {
-        const me = await userService.login(username)
-        this.user = me
+        this.user = await userService.login(username)
         this.loginOpen = false
       } catch (e) {
         console.error('Login failed: ', e)
