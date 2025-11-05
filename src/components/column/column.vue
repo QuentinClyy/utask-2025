@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="isAddButton"
-    class="flex flex-col gap-3 relative rounded-xl shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
+    class="min-w-60 flex flex-col gap-3 relative rounded-xl shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
   >
     <addComponent v-if="isCreatingNewColumn" @submit="submitNewColumn" @cancel="cancelNewColumn" />
 
