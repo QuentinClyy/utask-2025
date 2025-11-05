@@ -28,7 +28,6 @@
         v-model="newCardDueDate"
         type="date"
         @keyup.enter="handleEnter"
-        :min="todayDate"
         class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 pl-1 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
       />
     </div>
@@ -51,6 +50,8 @@
 </template>
 
 <script>
+import { convertToDateString } from '@/util/date.util'
+
 export default {
   name: 'add-component',
   emits: ['submit', 'cancel'],
@@ -68,14 +69,11 @@ export default {
     return {
       newComponentName: '',
       newComponentDescription: '',
-      newCardDueDate: new Date().toISOString().split('T')[0],
+      newCardDueDate: convertToDateString(new Date()),
       newCardPriority: 1,
     }
   },
   computed: {
-    todayDate() {
-      return new Date().toISOString().split('T')[0]
-    },
     isValid() {
       let valid = !!this.newComponentName
 
@@ -108,7 +106,10 @@ export default {
       }
 
       if (this.withCardDetails) {
-        payload.dueDate = this.newCardDueDate
+        const currentTime = new Date().toISOString().split('T')[1]
+        const dueDateWithTime = new Date(this.newCardDueDate.concat(`T${currentTime}`))
+
+        payload.dueDate = dueDateWithTime.toISOString()
         payload.priority = this.newCardPriority
       }
 

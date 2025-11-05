@@ -4,8 +4,7 @@ import DeleteButton from '@/components/buttons/delete-button.vue'
 import EditButton from '@/components/buttons/edit-button.vue'
 import EditableText from '@/components/editable-text/editable-text.vue'
 import SaveButton from '@/components/buttons/save-button.vue'
-
-const dayFromMs = 1000 * 60 * 60 * 24
+import { convertToDateString } from '@/util/date.util'
 
 export default {
   name: 'card',
@@ -33,14 +32,11 @@ export default {
     }
   },
   computed: {
-    todayDate() {
-      return new Date().toISOString().split('T')[0]
-    },
     cardDueDate() {
       return new Date(this.card.dueDate)
     },
     daysDiff() {
-      return Math.round((this.cardDueDate.getTime() - new Date().getTime()) / dayFromMs)
+      return Math.round(this.cardDueDate.getTime() - new Date().getTime())
     },
     isOverdue() {
       return this.daysDiff < 0
@@ -54,17 +50,16 @@ export default {
       )
     },
     shouldUpdate() {
-      const dueDate = this.cardDueDate.toISOString().split('T')[0]
-
       const titleDiff = this.card.title !== this.editCardTitle
       const descriptionDiff = this.card.description !== this.editCardDescription
       const priorityDiff = this.card.priority !== this.editCardPriority
-      const dueDateDiff = dueDate !== this.editCardDueDate
+      const dueDateDiff = convertToDateString(this.cardDueDate) !== this.editCardDueDate
 
       return titleDiff || descriptionDiff || priorityDiff || dueDateDiff
     },
   },
   methods: {
+    convertToLocaleDate: convertToDateString,
     createNewCard() {
       this.isCreatingNewCard = true
     },
@@ -80,7 +75,7 @@ export default {
     },
     toggleEditMode() {
       this.isEditing = !this.isEditing
-      this.editCardDueDate = this.cardDueDate.toISOString().split('T')[0]
+      this.editCardDueDate = convertToDateString(this.cardDueDate)
       this.editCardPriority = this.card.priority
     },
     async saveCard() {
@@ -90,12 +85,15 @@ export default {
       if (!this.canSave) return
 
       if (this.shouldUpdate) {
+        const currentTime = this.cardDueDate.toISOString().split('T')[1]
+        const dueDateWithTime = new Date(`${this.editCardDueDate}T${currentTime}`)
+
         const card = {
           ...this.card,
           title: this.editCardTitle,
           description: this.editCardDescription,
           priority: this.editCardPriority,
-          dueDate: new Date(this.editCardDueDate).toISOString(),
+          dueDate: dueDateWithTime.toISOString(),
         }
 
         this.$emit('edit', card)

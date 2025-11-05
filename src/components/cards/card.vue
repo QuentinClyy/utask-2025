@@ -63,7 +63,7 @@
         ></span>
       </span>
       <p class="text-xs text-gray-500 dark:text-gray-300">
-        {{ cardDueDate.toDateString() }}
+        {{ convertToLocaleDate(cardDueDate) }}
       </p>
     </div>
     <div v-else class="flex justify-between">
@@ -78,7 +78,6 @@
       <input
         v-model="editCardDueDate"
         type="date"
-        :min="todayDate"
         class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 pl-1 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
       />
     </div>
