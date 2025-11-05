@@ -30,6 +30,24 @@ export class ColumnsService {
     return await response.json()
   }
 
+  async updateColumnById(column) {
+    const response = await fetch(`${this.baseURL}/${column.id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...column,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to update board: ${response.statusText}`)
+    }
+
+    return await response.json()
+  }
+
   async deleteColumnById(columnId: string) {
     const response = await fetch(`${this.baseURL}/${columnId}`, {
       method: 'DELETE',

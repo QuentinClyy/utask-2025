@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="isAddButton"
-    class="w-60 relative rounded-xl bg-white/60 shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
+    class="min-w-60 relative rounded-xl bg-white/60 shadow-sm dark:border-zinc-700 dark:bg-zinc-800"
   >
     <addComponent
       v-if="isCreatingNewCard"
@@ -11,11 +11,11 @@
       @cancel="cancelNewCard"
     />
 
-    <add-button :class="'w-60'" :text="'Add a card'" @click="createNewCard" />
+    <add-button class="w-full" :text="'Add a card'" @click="createNewCard" />
   </div>
   <div
     v-else
-    class="w-60 relative rounded-xl border-2 p-3 shadow-sm"
+    class="min-w-60 relative rounded-xl border-2 p-3 shadow-sm"
     :class="{
       'border-green-500': card.priority === 1,
       'border-orange-400': card.priority === 2,

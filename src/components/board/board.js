@@ -4,13 +4,14 @@ import { ColumnsService } from '@/services/columns.service'
 import EditButton from '@/components/buttons/edit-button.vue'
 import DeleteButton from '@/components/buttons/delete-button.vue'
 import SaveButton from '@/components/buttons/save-button.vue'
+import EditableText from '@/components/editable-text/editable-text.vue'
 
 const boardsService = new BoardsService()
 const columnsService = new ColumnsService()
 
 export default {
   name: 'board',
-  components: { SaveButton, DeleteButton, EditButton, Column },
+  components: { EditableText, SaveButton, DeleteButton, EditButton, Column },
   emits: ['delete'],
   props: {
     boardId: {
@@ -21,9 +22,6 @@ export default {
     return {
       board: {},
       columns: [],
-      isEditing: false,
-      editBoardName: '',
-      editBoardDesc: '',
     }
   },
   watch: {
@@ -34,15 +32,6 @@ export default {
         }
       },
       immediate: true,
-    },
-    board: {
-      handler(newBoard) {
-        if (newBoard && newBoard.name) {
-          this.editBoardName = newBoard.name
-          this.editBoardDesc = newBoard.description
-        }
-      },
-      deep: true,
     },
   },
   methods: {
@@ -94,27 +83,41 @@ export default {
         console.error(error)
       }
     },
-    toggleEditMode() {
-      if (this.isEditing) {
-        this.editBoardName = this.board.name
-        this.editBoardDesc = this.board.description
-      }
-      this.isEditing = !this.isEditing
-    },
-    async saveChanges() {
-      if (!this.editBoardName || !this.editBoardDesc) return
-
+    async saveName(boardName) {
       const updatedBoard = {
         ...this.board,
-        name: this.editBoardName,
-        description: this.editBoardDesc,
+        name: boardName,
       }
 
-      try {
-        await boardsService.updateBoardById(this.boardId, updatedBoard)
+      await this.saveChanges(updatedBoard)
+    },
+    async saveDesc(boardDesc) {
+      const updatedBoard = {
+        ...this.board,
+        description: boardDesc,
+      }
 
-        this.board = updatedBoard
+      await this.saveChanges(updatedBoard)
+    },
+    async saveChanges(payload) {
+      if (!payload) return
+
+      try {
+        await boardsService.updateBoardById(this.boardId, payload)
+
+        this.board = payload
         this.toggleEditMode()
+      } catch (error) {
+        console.error(error)
+      }
+    },
+    async updateColumn(payload) {
+      if (!payload) return
+
+      try {
+        await columnsService.updateColumnById(payload)
+
+        await this.fetchColumns()
       } catch (error) {
         console.error(error)
       }

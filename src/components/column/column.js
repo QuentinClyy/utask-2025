@@ -3,13 +3,24 @@ import AddButton from '@/components/buttons/add-button.vue'
 import AddComponent from '@/components/add-component/add-component.vue'
 import DeleteButton from '@/components/buttons/delete-button.vue'
 import { CardsService } from '@/services/cards.service'
+import SaveButton from '@/components/buttons/save-button.vue'
+import EditButton from '@/components/buttons/edit-button.vue'
+import EditableText from '@/components/editable-text/editable-text.vue'
 
 const cardsService = new CardsService()
 
 export default {
   name: 'column',
-  components: { DeleteButton, AddComponent, AddButton, Card },
-  emits: ['submit', 'delete'],
+  components: {
+    EditableText,
+    EditButton,
+    SaveButton,
+    DeleteButton,
+    AddComponent,
+    AddButton,
+    Card,
+  },
+  emits: ['submit', 'edit', 'delete'],
   props: {
     column: {
       type: Object,
@@ -24,6 +35,8 @@ export default {
     return {
       cards: [],
       isCreatingNewColumn: false,
+      isEditing: false,
+      editColumnName: '',
     }
   },
   watch: {
@@ -31,6 +44,7 @@ export default {
       handler(newColumn) {
         if (newColumn && newColumn.id) {
           this.fetchCards()
+          this.editColumnName = newColumn.name
         }
       },
       immediate: true,
@@ -98,6 +112,22 @@ export default {
       } catch (error) {
         console.error(error)
       }
+    },
+    toggleEditMode() {
+      if (this.isEditing) {
+        this.editColumnName = this.column.name
+      }
+      this.isEditing = !this.isEditing
+    },
+    async saveChanges(columnName) {
+      if (!columnName) return
+
+      const updatedColumn = {
+        ...this.column,
+        name: columnName,
+      }
+
+      this.$emit('edit', updatedColumn)
     },
   },
 }
