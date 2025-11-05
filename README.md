@@ -1,46 +1,49 @@
-# vue-starter
+# UFood
 
-Kit de départ préconfiguré utilisant [create-vue](https://github.com/vuejs/create-vue/), [ESLint](https://eslint.org/) avec [Prettier](https://prettier.io/) et [Vitest](https://vitest.dev/).
+Application web Vue.js pour la gestion de tâches de tableaux en colones style Kanban.
+Cette application est faite en anglais, cette documentation ne reflète donc pas son language.
+
+## Configuration
+
+### 1. Créer le fichier de configuration
+
+Créez un fichier `.env.local` à la racine du projet avec les variables d'environnement suivantes :
+
+```env
+VITE_APP_API_URL=https://utasks-026af75f15a3.herokuapp.com/api
+```
+
+**Variables d'environnement :**
+
+- `VITE_APP_API_URL` : URL de l'API UTask
 
 ## Prérequis
 
-- Git [Windows](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Windows), [Mac](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), [Linux](http://www.git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Linux)
 - [Node.js](https://nodejs.org/en/) (version LTS recommandée)
 
 Vérifier que Node est installé avec la commande:
 
-```bash
-node -v
-```
+## Installation et lancement
 
-Vérifier que Node est installé avec la commande:
-
-```bash
-npm -v
-```
-
-## Installation
+1. Installer les dépendances :
 
 ```bash
 npm install
 ```
 
-## Développement
+2. Lancer l'application en mode développement :
 
 ```bash
 npm run dev
 ```
 
-## Livrable 1
-
-Faites vos modifications aux fichiers `Home.vue`, `Navigation.vue`, `Restaurant.vue` et `User.vue`. Ajoutez votre HTML dans la balise `<template>` et votre CSS dans la balise `<style>` de chacun des components. Vous pouvez également modifier la structure de fichiers si vous désirez.
-
-## Livrable 2-3
-
-Libre à vous de modifier la structure des fichiers.
+L'application sera disponible à l'adresse http://localhost:5173/
 
 ## Notes
 
-### ESLint
+L'édition des champs est _inline_, c'est-à-dire qu'en cliquant dessus, ils deviennent éditables
+et appuyer sur Entrer (Enter) confirme le changement, Échap (ESC) l'annule.
 
-ESLint est configuré afin de respecter un certain standard de code à travers votre équipe. Il est basé sur la configuration de Prettier. qui rassemble les règles de base populaires. Libre à vous de modifier cette configuration.
+Étant donné cette première version, tout utilisateur créé est stocké en `LocalStorage`, donc il peut
+y avoir des désynchonisations si les entitées sont changées directement dans le Backend sans utiliser
+l'application web.
