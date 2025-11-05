@@ -78,6 +78,11 @@ export default {
       this.editCardDueDate = convertToDateString(this.cardDueDate)
       this.editCardPriority = this.card.priority
     },
+    toggleCompleteCard() {
+      this.card.isCompleted = !this.card.isCompleted
+
+      this.$emit('edit', this.card)
+    },
     async saveCard() {
       this.saving = true
       await this.$nextTick()
