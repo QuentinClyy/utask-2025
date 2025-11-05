@@ -1,5 +1,6 @@
 import LoginModal from '@/components/modals/login-modal/login-modal.vue'
 import UserService from '@/services/users.service'
+import { userEvent } from '@/events/user.event'
 
 const userService = new UserService()
 
@@ -40,6 +41,11 @@ export default {
         console.error('Login failed: ', e)
       } finally {
         this.isSubmitting = false
+
+        console.log('trigger user-state')
+        userEvent.dispatchEvent(
+          new CustomEvent('user-state', { detail: userService.getCurrentUser() }),
+        )
       }
     },
     async onLogout() {
@@ -49,6 +55,7 @@ export default {
         console.warn('Logout error (ignored): ', e)
       } finally {
         this.user = null
+        userEvent.dispatchEvent(new CustomEvent('user-state', { detail: null }))
       }
     },
   },

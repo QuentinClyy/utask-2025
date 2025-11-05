@@ -5,7 +5,10 @@ import AddButton from '@/components/buttons/add-button.vue'
 import Trash from '@/assets/icons/trash.vue'
 import DeleteButton from '@/components/buttons/delete-button.vue'
 import AddComponent from '@/components/add-component/add-component.vue'
+import UserService from '@/services/users.service'
+import { userEvent } from '@/events/user.event'
 
+const userService = new UserService()
 const boardService = new BoardsService()
 
 export default defineComponent({
@@ -19,7 +22,7 @@ export default defineComponent({
       boards: [],
       selectedBoardId: null,
       isCreatingNewBoard: false,
-      userId: '690a3eaf4ce07892404d01e8',
+      user: null,
     }
   },
   mounted() {
@@ -27,13 +30,29 @@ export default defineComponent({
   },
   methods: {
     init() {
+      this.fetchUser()
       this.fetchUserBoards()
+      this.setupEventListener()
+    },
+    setupEventListener() {
+      userEvent.addEventListener('user-state', (event) => {
+        this.user = event.detail
+        this.fetchUserBoards()
+      })
+    },
+    fetchUser() {
+      this.user = userService.getCurrentUser()
     },
     async fetchUserBoards() {
+      if (!this.user) {
+        this.boards = null
+        this.selectedBoardId = null
+        return
+      }
       let data
 
       try {
-        data = await boardService.getBoardsByUserId(this.userId)
+        data = await boardService.getBoardsByUserId(this.user.id)
       } catch (error) {
         console.error(error)
       }
@@ -47,13 +66,13 @@ export default defineComponent({
       this.isCreatingNewBoard = false
     },
     async submitNewBoard(payload) {
-      if (!payload) {
+      if (!payload || !this.user) {
         this.isCreatingNewBoard = false
         return
       }
 
       try {
-        const data = await boardService.createBoard(payload, this.userId)
+        const data = await boardService.createBoard(payload, this.user.id)
 
         this.boards.push(data.data)
 
