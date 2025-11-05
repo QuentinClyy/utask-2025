@@ -5,13 +5,14 @@ import EditButton from '@/components/buttons/edit-button.vue'
 import DeleteButton from '@/components/buttons/delete-button.vue'
 import SaveButton from '@/components/buttons/save-button.vue'
 import EditableText from '@/components/editable-text/editable-text.vue'
+import draggableComponent from 'vuedraggable'
 
 const boardsService = new BoardsService()
 const columnsService = new ColumnsService()
 
 export default {
   name: 'board',
-  components: { EditableText, SaveButton, DeleteButton, EditButton, Column },
+  components: { draggableComponent, EditableText, SaveButton, DeleteButton, EditButton, Column },
   emits: ['delete'],
   props: {
     boardId: {
@@ -25,6 +26,12 @@ export default {
         description: '',
       },
       columns: [],
+      dragOptions: {
+        animation: 200,
+        group: 'columns',
+        disabled: false,
+        ghostClass: 'ghost',
+      },
     }
   },
   watch: {
@@ -62,7 +69,7 @@ export default {
       } catch (error) {
         console.error(error)
       }
-      this.columns = data.data.reverse()
+      this.columns = data
     },
     async submitNewColumn(payload) {
       if (!payload) return
@@ -122,6 +129,11 @@ export default {
         await this.fetchColumns()
       } catch (error) {
         console.error(error)
+      }
+    },
+    async onMoveCallBack(event) {
+      if (event.moved) {
+        columnsService.cacheData(this.boardId, this.columns)
       }
     },
   },

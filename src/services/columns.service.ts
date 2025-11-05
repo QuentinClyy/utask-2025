@@ -6,12 +6,18 @@ export class ColumnsService {
   }
 
   async getColumnsByBoardId(boardId: string) {
+    const cachedData = this.getColumnsFromCache(boardId)
+
+    if (cachedData) return cachedData
+
     const response = await fetch(`${this.baseURL}/board/${boardId}`, {})
 
-    return await response.json()
+    const data = await response.json()
+    this.cacheData(boardId, data.data)
+    return data.data
   }
 
-  async createColumn(payload, boardId: string) {
+  async createColumn(payload: any, boardId: string) {
     const response = await fetch(`${this.baseURL}`, {
       method: 'POST',
       headers: {
@@ -30,7 +36,7 @@ export class ColumnsService {
     return await response.json()
   }
 
-  async updateColumnById(column) {
+  async updateColumnById(column: any) {
     const response = await fetch(`${this.baseURL}/${column.id}`, {
       method: 'PUT',
       headers: {
@@ -58,5 +64,16 @@ export class ColumnsService {
     }
 
     return await response.json()
+  }
+
+  getColumnsFromCache(boardId: string) {
+    const cachedData = localStorage.getItem(boardId)
+    const parsedData = cachedData ? JSON.parse(cachedData) : null
+
+    return parsedData ?? null
+  }
+
+  cacheData(boardId: string, columns: any[]) {
+    localStorage.setItem(boardId, JSON.stringify(columns))
   }
 }

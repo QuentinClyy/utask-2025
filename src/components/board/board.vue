@@ -25,15 +25,25 @@
           </div>
         </div>
         <div class="flex flex-nowrap gap-6">
-          <Column
-            :isAddButton="false"
-            v-for="col in this.columns"
-            :key="col"
-            :column="col"
-            :boardId="boardId"
-            @delete="deleteColumn"
-            @edit="updateColumn"
-          />
+          <draggableComponent
+            :list="columns"
+            :group="dragOptions.group"
+            :animation="dragOptions.animation"
+            item-key="id"
+            @change="onMoveCallBack"
+            class="flex flex-nowrap gap-6"
+          >
+            <template #item="{ element }">
+              <Column
+                :isAddButton="false"
+                :key="element.id"
+                :column="element"
+                :boardId="boardId"
+                @delete="deleteColumn"
+                @edit="updateColumn"
+              />
+            </template>
+          </draggableComponent>
           <Column :isAddButton="true" :boardId="boardId" @submit="submitNewColumn" />
         </div>
       </div>
