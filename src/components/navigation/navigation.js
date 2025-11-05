@@ -1,12 +1,13 @@
 import LoginModal from '@/components/modals/login-modal/login-modal.vue'
 import UserService from '@/services/users.service'
 import { userEvent } from '@/events/user.event'
+import User from '@/assets/icons/user.vue'
 
 const userService = new UserService()
 
 export default {
   name: 'Navigation',
-  components: { LoginModal },
+  components: { User, LoginModal },
   data() {
     return {
       loginOpen: false,

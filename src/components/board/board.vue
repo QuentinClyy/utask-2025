@@ -5,7 +5,15 @@
     <div
       class="board rounded-3xl p-4 border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800 min-h-screen overflow-x-auto"
     >
-      <div v-if="!boardId">NO PROJECT SELECTED</div>
+      <div
+        v-if="!boardId"
+        class="flex flex-col items-center mt-5 lg:-mt-10 lg:justify-center min-h-screen h-full"
+      >
+        <h2 class="text-3xl font-bold text-zinc-900/50 dark:text-white/50">No Project</h2>
+        <span class="text-xl font-semibold text-zinc-900/50 dark:text-white/50">
+          Please login to view your boards
+        </span>
+      </div>
       <div v-else>
         <div class="flex items-start justify-between">
           <div class="flex flex-col min-w-0 px-1 py-3 space-y-1">

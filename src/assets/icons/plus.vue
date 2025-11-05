@@ -1,5 +1,5 @@
 <template>
-  <svg class="w-5 h-5 dark:fill-gray-600 fill-zinc-400 mt-0.5" viewBox="0 0 24 24">
+  <svg class="w-5 h-5 mt-0.5" viewBox="0 0 24 24">
     <path
       d="M5 11C4.44772 11 4 10.5523 4 10C4 9.44772 4.44772 9 5 9H15C15.5523 9 16 9.44772 16 10C16 10.5523 15.5523 11 15 11H5Z"
     ></path>
