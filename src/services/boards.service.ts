@@ -36,6 +36,24 @@ export class BoardsService {
     return await response.json()
   }
 
+  async updateBoardById(boardId: string, board) {
+    const response = await fetch(`${this.baseURL}/${boardId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...board,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to update board: ${response.statusText}`)
+    }
+
+    return await response.json()
+  }
+
   async deleteBoardById(boardId: string) {
     const response = await fetch(`${this.baseURL}/${boardId}`, {
       method: 'DELETE',

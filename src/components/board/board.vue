@@ -7,12 +7,39 @@
     >
       <div v-if="!boardId">NO PROJECT SELECTED</div>
       <div v-else>
-        <h2 class="px-5 mt-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-          {{ this.board.name }}
-        </h2>
-        <p class="px-5 mb-3 text-md text-gray-500 dark:text-gray-300">
-          {{ this.board.description }}
-        </p>
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col min-w-0">
+            <h2
+              v-if="!isEditing"
+              class="px-5 mt-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+            >
+              {{ this.board.name }}
+            </h2>
+            <input
+              v-else
+              v-model="editBoardName"
+              @keyup.enter="saveChanges"
+              @keyup.esc="toggleEditMode"
+              type="text"
+              class="px-5 mt-3 rounded-sm text-2xl font-bold tracking-tight text-gray-900 dark:text-white bg-gray-500/15 border-b border-blue-500 focus:outline-none dark:border-blue-300"
+            />
+            <p v-if="!isEditing" class="px-5 mb-3 text-md text-gray-500 dark:text-gray-300">
+              {{ this.board.description }}
+            </p>
+            <textarea
+              v-else
+              v-model="editBoardDesc"
+              @keyup.esc="toggleEditMode"
+              class="px-5 mb-2.5 rounded-sm text-md text-gray-500 dark:text-gray-300 bg-gray-500/15 resize-none border-b border-blue-500 focus:outline-none dark:border-blue-300"
+              rows="1"
+            ></textarea>
+          </div>
+          <div class="flex flex-shrink-0 items-center gap-2 pr-5 mt-3">
+            <EditButton v-if="!isEditing" :size="'md'" @click="toggleEditMode" />
+            <SaveButton v-else :size="'md'" @click="saveChanges" />
+            <DeleteButton :size="'md'" @click="$emit('delete', this.boardId)" />
+          </div>
+        </div>
         <div class="flex flex-nowrap gap-6">
           <Column
             :isAddButton="false"

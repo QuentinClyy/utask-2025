@@ -46,6 +46,7 @@ export default home
         <board
           :boardId="selectedBoardId"
           class="col-span-1 lg:col-span-4 order-1 lg:order-none"
+          @delete="deleteBoard"
         ></board>
       </div>
     </div>

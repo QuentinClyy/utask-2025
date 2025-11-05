@@ -27,7 +27,7 @@
       <h2 class="text-md font-bold text-gray-900 dark:text-white">
         {{ card.title }}
       </h2>
-      <delete-button @click="deleteCard" />
+      <delete-button @click="deleteCard" class="flex-shrink-0" />
     </div>
     <p class="mb-3 text-sm text-gray-500 dark:text-gray-300">
       {{ card.description }}
