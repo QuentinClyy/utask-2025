@@ -6,6 +6,7 @@ import { CardsService } from '@/services/cards.service'
 import SaveButton from '@/components/buttons/save-button.vue'
 import EditButton from '@/components/buttons/edit-button.vue'
 import EditableText from '@/components/editable-text/editable-text.vue'
+import draggableComponent from 'vuedraggable'
 
 const cardsService = new CardsService()
 
@@ -19,6 +20,7 @@ export default {
     AddComponent,
     AddButton,
     Card,
+    draggableComponent,
   },
   emits: ['submit', 'edit', 'delete'],
   props: {
@@ -35,6 +37,12 @@ export default {
     return {
       cards: [],
       isCreatingNewColumn: false,
+      dragOptions: {
+        animation: 200,
+        group: 'cards',
+        disabled: false,
+        ghostClass: 'ghost',
+      },
     }
   },
   watch: {
@@ -130,6 +138,16 @@ export default {
       }
 
       this.$emit('edit', updatedColumn)
+    },
+    async onMoveCallBack(event) {
+      if (event.added) {
+        const updatedCard = {
+          ...event.added.element,
+          listId: this.column.id,
+        }
+
+        await cardsService.updateCardById(updatedCard)
+      }
     },
   },
 }

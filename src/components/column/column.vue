@@ -18,17 +18,27 @@
         :class="'text-lg font-bold px-2'"
       />
       <div class="flex flex-shrink-0 items-center gap-2">
-        <delete-button @click="deleteColumn" />
+        <deleteButton @click="deleteColumn" />
       </div>
     </div>
-    <card
-      v-for="card in cardsOrdered"
-      :key="card"
-      :card="card"
-      :isAddButton="false"
-      @delete="deleteCard"
-      @edit="editCard"
-    />
+    <draggableComponent
+      :list="cardsOrdered"
+      :group="dragOptions.group"
+      :animation="dragOptions.animation"
+      item-key="id"
+      @change="onMoveCallBack"
+      class="space-y-1"
+    >
+      <template #item="{ element }">
+        <card
+          :key="element.id"
+          :card="element"
+          :isAddButton="false"
+          @delete="deleteCard"
+          @edit="editCard"
+        />
+      </template>
+    </draggableComponent>
     <card :isAddButton="true" @submit="submitNewCard" />
   </div>
 </template>

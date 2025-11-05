@@ -15,7 +15,7 @@
   </div>
   <div
     v-else
-    class="min-w-70 relative rounded-xl border-2 p-3 shadow-sm"
+    class="min-w-70 relative rounded-xl border-2 p-3 transition-all duration-200 hover:-translate-y-0.5 shadow-sm hover:shadow-md hover:bg-gray-50 focus:outline-none dark:hover:bg-zinc-700 cursor-pointer"
     :class="{
       'border-green-500': !isEditing && card.priority === 1,
       'border-orange-400': !isEditing && card.priority === 2,
