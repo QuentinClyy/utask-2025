@@ -24,7 +24,7 @@ export class ColumnsService {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to create list: ${response.statusText}`)
+      throw new Error(`Failed to create column: ${response.statusText}`)
     }
 
     return await response.json()
@@ -42,7 +42,7 @@ export class ColumnsService {
     })
 
     if (!response.ok) {
-      throw new Error(`Failed to update board: ${response.statusText}`)
+      throw new Error(`Failed to update column: ${response.statusText}`)
     }
 
     return await response.json()

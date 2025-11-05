@@ -35,8 +35,6 @@ export default {
     return {
       cards: [],
       isCreatingNewColumn: false,
-      isEditing: false,
-      editColumnName: '',
     }
   },
   watch: {
@@ -44,7 +42,6 @@ export default {
       handler(newColumn) {
         if (newColumn && newColumn.id) {
           this.fetchCards()
-          this.editColumnName = newColumn.name
         }
       },
       immediate: true,
@@ -113,11 +110,16 @@ export default {
         console.error(error)
       }
     },
-    toggleEditMode() {
-      if (this.isEditing) {
-        this.editColumnName = this.column.name
+    async editCard(payload) {
+      if (!payload) return
+
+      try {
+        await cardsService.updateCardById(payload)
+
+        await this.fetchCards()
+      } catch (error) {
+        console.error(error)
       }
-      this.isEditing = !this.isEditing
     },
     async saveChanges(columnName) {
       if (!columnName) return

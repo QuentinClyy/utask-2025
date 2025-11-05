@@ -11,12 +11,12 @@
           <div class="flex flex-col min-w-0 px-1 py-3 space-y-1">
             <EditableText
               :editText="this.board.name"
-              :class="'text-4xl font-bold'"
+              :class="'text-4xl font-bold px-2 '"
               @saveChanges="saveName"
             />
             <EditableText
               :editText="this.board.description"
-              :class="'text-md'"
+              :class="'text-md px-2 '"
               @saveChanges="saveDesc"
             />
           </div>

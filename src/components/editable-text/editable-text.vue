@@ -1,13 +1,15 @@
 <template>
   <div class="inline-block relative">
+    <!-- Display mode -->
     <span
       v-if="!editing"
-      @click="startEditing"
-      class="px-2 rounded-sm text-gray-900 dark:text-white cursor-pointer"
+      @click="handleClick"
+      class="rounded-sm text-gray-900 dark:text-white cursor-pointer"
     >
       {{ text }}
     </span>
 
+    <!-- Edit mode -->
     <input
       v-else
       v-model="text"
@@ -16,10 +18,11 @@
       ref="inputRef"
       :style="{ width: inputWidth + 'px', transition: 'width 0.1s ease' }"
       type="text"
-      class="px-2 rounded-sm text-gray-900 dark:text-white bg-transparent border-b border-blue-500 focus:outline-none"
+      class="rounded-sm text-gray-900 dark:text-white bg-transparent border-b border-blue-500 focus:outline-none"
     />
 
-    <span ref="mirrorSpan" class="absolute invisible whitespace-pre px-2">{{ text || ' ' }}</span>
+    <!-- Hidden mirror span -->
+    <span ref="mirrorSpan" class="absolute invisible whitespace-pre">{{ text || ' ' }}</span>
   </div>
 </template>
 
@@ -28,16 +31,24 @@ export default {
   name: 'EditableText',
   props: {
     editText: { type: String, required: true },
+    propEditing: { default: undefined },
+    saving: { type: Boolean, required: false },
   },
-  emits: ['saveChanges'],
+  emits: ['saveChanges', 'cancel'],
   data() {
     return {
-      editing: false,
+      internalEditing: false,
       text: this.editText,
       previousText: this.editText,
       inputWidth: 0,
       buffer: 12,
+      rafId: null,
     }
+  },
+  computed: {
+    editing() {
+      return this.propEditing !== undefined ? this.propEditing : this.internalEditing
+    },
   },
   watch: {
     editText(newVal) {
@@ -48,28 +59,35 @@ export default {
     text() {
       this.scheduleWidthUpdate()
     },
+    propEditing(newVal) {
+      if (newVal && this.$refs.inputRef) {
+        this.$nextTick(() => this.$refs.inputRef.focus())
+      }
+    },
+    saving(newVal) {
+      if (newVal) this.save()
+    },
   },
   mounted() {
     this.updateInputWidth()
   },
   methods: {
-    startEditing() {
-      this.editing = true
-      this.$nextTick(() => {
-        this.updateInputWidth()
-        this.$refs.inputRef.focus()
-      })
+    handleClick() {
+      if (this.propEditing === undefined) {
+        this.internalEditing = true
+        this.$nextTick(() => this.$refs.inputRef.focus())
+      }
     },
     save() {
-      console.log('emitting save')
-      this.editing = false
       this.previousText = this.text
       this.$emit('saveChanges', this.text)
+      if (this.propEditing === undefined) this.internalEditing = false
     },
     cancel() {
-      this.editing = false
       this.text = this.previousText
       this.updateInputWidth()
+      if (this.propEditing === undefined) this.internalEditing = false
+      this.$emit('cancel')
     },
     scheduleWidthUpdate() {
       if (this.rafId) cancelAnimationFrame(this.rafId)

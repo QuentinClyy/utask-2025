@@ -33,6 +33,24 @@ export class CardsService {
     return await response.json()
   }
 
+  async updateCardById(card) {
+    const response = await fetch(`${this.baseURL}/${card.id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        ...card,
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to update card: ${response.statusText}`)
+    }
+
+    return await response.json()
+  }
+
   async deleteCardById(cardId: string) {
     const response = await fetch(`${this.baseURL}/${cardId}`, {
       method: 'DELETE',

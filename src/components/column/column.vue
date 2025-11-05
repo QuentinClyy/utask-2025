@@ -5,7 +5,7 @@
   >
     <addComponent v-if="isCreatingNewColumn" @submit="submitNewColumn" @cancel="cancelNewColumn" />
 
-    <add-button :class="'w-60'" :text="'Add a column'" @click="createNewColumn" />
+    <add-button :text="'Add a column'" @click="createNewColumn" />
   </div>
   <div
     v-else
@@ -15,7 +15,7 @@
       <EditableText
         :edit-text="column.name"
         @saveChanges="saveChanges"
-        :class="'text-lg font-bold'"
+        :class="'text-lg font-bold px-2'"
       />
       <div class="flex flex-shrink-0 items-center gap-2">
         <delete-button @click="deleteColumn" />
@@ -27,6 +27,7 @@
       :card="card"
       :isAddButton="false"
       @delete="deleteCard"
+      @edit="editCard"
     />
     <card :isAddButton="true" @submit="submitNewCard" />
   </div>

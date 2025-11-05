@@ -20,7 +20,10 @@ export default {
   },
   data() {
     return {
-      board: {},
+      board: {
+        name: '',
+        description: '',
+      },
       columns: [],
     }
   },
@@ -106,7 +109,6 @@ export default {
         await boardsService.updateBoardById(this.boardId, payload)
 
         this.board = payload
-        this.toggleEditMode()
       } catch (error) {
         console.error(error)
       }

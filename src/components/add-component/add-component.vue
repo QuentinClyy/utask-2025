@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex flex-col w-full p-3 gap-2 rounded-xl border border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800"
+    class="flex flex-col p-3 gap-2 rounded-xl border border-gray-200/60 bg-white/60 dark:border-zinc-700 dark:bg-zinc-800"
   >
     <input
       v-model="newComponentName"
@@ -15,22 +15,22 @@
       placeholder="Description"
       class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
     />
-    <div v-if="withCardDetails">
-      <input
-        v-model="newCardDueDate"
-        type="date"
-        @keyup.enter="handleEnter"
-        :min="todayDate"
-        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
-      />
+    <div v-if="withCardDetails" class="flex justify-between gap-2">
       <select
         v-model.number="newCardPriority"
-        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-3 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 w-1/2"
+        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 px-1 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
       >
         <option :value="3">High (3)</option>
         <option :value="2">Medium (2)</option>
         <option :value="1">Low (1)</option>
       </select>
+      <input
+        v-model="newCardDueDate"
+        type="date"
+        @keyup.enter="handleEnter"
+        :min="todayDate"
+        class="rounded-xl border border-gray-300 dark:border-zinc-600 bg-white/60 dark:bg-zinc-700 pl-1 py-2 text-sm text-zinc-900 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500"
+      />
     </div>
     <div class="flex justify-end gap-2">
       <button
@@ -68,7 +68,7 @@ export default {
     return {
       newComponentName: '',
       newComponentDescription: '',
-      newCardDueDate: null,
+      newCardDueDate: new Date().toISOString().split('T')[0],
       newCardPriority: 1,
     }
   },
