@@ -30,7 +30,7 @@ export default class UserService {
     const data = await response.json()
     localStorage.setItem(username, JSON.stringify(data.data))
     localStorage.setItem('CurrentUser', JSON.stringify(data.data))
-    return data
+    return data.data
   }
 
   logout() {

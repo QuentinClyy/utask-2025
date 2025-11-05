@@ -42,6 +42,7 @@ export default home
               :withDesc="true"
               @submit="submitNewBoard"
               @cancel="cancelNewBoard"
+              :class="'w-full'"
             />
 
             <add-button
