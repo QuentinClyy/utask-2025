@@ -18,6 +18,7 @@
         :class="'text-lg font-bold px-2'"
       />
       <div class="flex flex-shrink-0 items-center gap-2">
+        <toggle-button :toggled="ordered" @update:toggled="ordered = !ordered" />
         <deleteButton @click="deleteColumn" />
       </div>
     </div>

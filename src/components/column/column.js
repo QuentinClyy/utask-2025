@@ -7,12 +7,14 @@ import SaveButton from '@/components/buttons/save-button.vue'
 import EditButton from '@/components/buttons/edit-button.vue'
 import EditableText from '@/components/editable-text/editable-text.vue'
 import draggableComponent from 'vuedraggable'
+import ToggleButton from '@/components/buttons/toggle-button.vue'
 
 const cardsService = new CardsService()
 
 export default {
   name: 'column',
   components: {
+    ToggleButton,
     EditableText,
     EditButton,
     SaveButton,
@@ -37,6 +39,7 @@ export default {
     return {
       cards: [],
       isCreatingNewColumn: false,
+      ordered: false,
       dragOptions: {
         animation: 200,
         group: 'cards',
@@ -58,18 +61,22 @@ export default {
   },
   computed: {
     cardsOrdered() {
-      return this.cards.sort((a, b) => {
-        const priorityDiff = b.priority - a.priority
+      let ordered = this.cards
 
-        if (priorityDiff !== 0) {
-          return priorityDiff
-        }
+      return this.ordered
+        ? ordered.sort((a, b) => {
+            const priorityDiff = b.priority - a.priority
 
-        const dateA = new Date(a.dueDate).getTime()
-        const dateB = new Date(b.dueDate).getTime()
+            if (priorityDiff !== 0) {
+              return priorityDiff
+            }
 
-        return dateA - dateB
-      })
+            const dateA = new Date(a.dueDate).getTime()
+            const dateB = new Date(b.dueDate).getTime()
+
+            return dateA - dateB
+          })
+        : this.cards
     },
   },
   methods: {
