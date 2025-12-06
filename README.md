@@ -103,3 +103,9 @@ creer un chat prive, il suffit d'appuyer sur le bouton et de rechercher un utili
 nom d'utilisateur (username), soit par courriel. Une fois le chat cree, il ne sera pas reellement
 cree tant qu'un premier message n'a pas ete envoye.
 
+Pour bien tester les chats en temps reel, il est possible d'utiliser la navigation privee ou d'autres
+navigateurs afin d'etre connecte sur 2 `users` differents et ecrire soit dans le chat global ou
+dans un chat prive. Pour bien voir les implications, il est recommande de creer 3 utilisateurs:
+- Les trois peuvent ecrire dans le chat global en temps reel
+- 2 peuvent s'ecrire en chat prive et le 3e ne le verra pas
+- possible de tester en inversant les utilisateurs de l'etape precedente
