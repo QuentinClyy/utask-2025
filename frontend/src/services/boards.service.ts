@@ -1,3 +1,5 @@
+import { authFetch } from '../util/http.util'
+
 export class BoardsService {
   private readonly baseURL: string
 
@@ -6,19 +8,19 @@ export class BoardsService {
   }
 
   async getBoardById(boardId: string) {
-    const response = await fetch(`${this.baseURL}/${boardId}`, {})
+    const response = await authFetch(`${this.baseURL}/${boardId}`, {})
 
     return await response.json()
   }
 
   async getBoardsByUserId(userId: string) {
-    const response = await fetch(`${this.baseURL}/user/${userId}`, {})
+    const response = await authFetch(`${this.baseURL}/user/${userId}`, {})
 
     return await response.json()
   }
 
-  async createBoard(payload, userId: string) {
-    const response = await fetch(`${this.baseURL}`, {
+  async createBoard(payload: any, userId: string) {
+    const response = await authFetch(`${this.baseURL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -36,8 +38,8 @@ export class BoardsService {
     return await response.json()
   }
 
-  async updateBoardById(boardId: string, board) {
-    const response = await fetch(`${this.baseURL}/${boardId}`, {
+  async updateBoardById(boardId: string, board: any) {
+    const response = await authFetch(`${this.baseURL}/${boardId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -55,7 +57,7 @@ export class BoardsService {
   }
 
   async deleteBoardById(boardId: string) {
-    const response = await fetch(`${this.baseURL}/${boardId}`, {
+    const response = await authFetch(`${this.baseURL}/${boardId}`, {
       method: 'DELETE',
     })
 

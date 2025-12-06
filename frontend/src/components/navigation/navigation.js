@@ -1,17 +1,16 @@
 import LoginModal from '@/components/modals/login-modal/login-modal.vue'
-import UserService from '@/services/users.service'
 import { userEvent } from '@/events/user.event'
 import User from '@/assets/icons/user.vue'
+import AuthService from '@/services/auth.service'
 
-const userService = new UserService()
+const authService = new AuthService()
 
 export default {
   name: 'Navigation',
   components: { User, LoginModal },
   data() {
     return {
-      loginOpen: false,
-      isSubmitting: false,
+      authOpen: false,
       user: null,
     }
   },
@@ -25,33 +24,24 @@ export default {
   },
   methods: {
     openLogin() {
-      this.loginOpen = true
+      this.authOpen = true
     },
-    closeLogin() {
-      this.loginOpen = false
+    closeAuth() {
+      this.authOpen = false
     },
     fetchUser() {
-      this.user = userService.getCurrentUser()
+      this.user = authService.getCurrentUser()
     },
-    async onLoginSubmit({ username }) {
-      this.isSubmitting = true
-      try {
-        this.user = await userService.login(username)
-        this.loginOpen = false
-      } catch (e) {
-        console.error('Login failed: ', e)
-      } finally {
-        this.isSubmitting = false
-
-        console.log('trigger user-state')
-        userEvent.dispatchEvent(
-          new CustomEvent('user-state', { detail: userService.getCurrentUser() }),
-        )
-      }
+    async handleLoginSuccess(user) {
+      this.user = user
+      this.closeAuth()
+      userEvent.dispatchEvent(
+        new CustomEvent('user-state', { detail: authService.getCurrentUser() }),
+      )
     },
     async onLogout() {
       try {
-        userService.logout()
+        await authService.logout()
       } catch (e) {
         console.warn('Logout error (ignored): ', e)
       } finally {

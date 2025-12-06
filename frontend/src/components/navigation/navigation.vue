@@ -27,10 +27,9 @@
 
     <teleport to="body">
       <LoginModal
-        :isOpen="loginOpen"
-        :submitting="isSubmitting"
-        @close="closeLogin"
-        @submit="onLoginSubmit"
+        :isOpen="authOpen"
+        @close="closeAuth"
+        @login-success="handleLoginSuccess"
       />
     </teleport>
   </header>

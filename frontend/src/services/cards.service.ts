@@ -1,3 +1,5 @@
+import { authFetch } from '../util/http.util'
+
 export class CardsService {
   private readonly baseURL: string
 
@@ -6,13 +8,13 @@ export class CardsService {
   }
 
   async getCardsByColumnId(columnId: string) {
-    const response = await fetch(`${this.baseURL}/list/${columnId}`, {})
+    const response = await authFetch(`${this.baseURL}/column/${columnId}`, {})
 
     return await response.json()
   }
 
-  async createCard(payload, columnId: string) {
-    const response = await fetch(`${this.baseURL}`, {
+  async createCard(payload: any, columnId: string) {
+    const response = await authFetch(`${this.baseURL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -22,7 +24,7 @@ export class CardsService {
         description: payload.description,
         dueDate: payload.dueDate,
         priority: payload.priority,
-        listId: columnId,
+        columnId: columnId,
       }),
     })
 
@@ -33,8 +35,8 @@ export class CardsService {
     return await response.json()
   }
 
-  async updateCardById(card) {
-    const response = await fetch(`${this.baseURL}/${card.id}`, {
+  async updateCardById(card: any) {
+    const response = await authFetch(`${this.baseURL}/${card.id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -52,7 +54,7 @@ export class CardsService {
   }
 
   async deleteCardById(cardId: string) {
-    const response = await fetch(`${this.baseURL}/${cardId}`, {
+    const response = await authFetch(`${this.baseURL}/${cardId}`, {
       method: 'DELETE',
     })
 

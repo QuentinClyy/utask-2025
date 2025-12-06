@@ -150,7 +150,7 @@ export default {
       if (event.added) {
         const updatedCard = {
           ...event.added.element,
-          listId: this.column.id,
+          columnId: this.column.id,
         }
 
         await cardsService.updateCardById(updatedCard)

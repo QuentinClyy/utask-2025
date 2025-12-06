@@ -1,0 +1,14 @@
+{
+  "name": "utasks-a2025-team-10",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev": "npx concurrently \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build:all": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start:all": "npm --prefix backend run start & npm --prefix frontend run start"
+  }
+}

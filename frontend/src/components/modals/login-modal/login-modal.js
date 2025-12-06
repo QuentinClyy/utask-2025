@@ -1,19 +1,26 @@
 import Close from '@/assets/icons/close.vue'
+import AuthService from '@/services/auth.service'
+
+const authService = new AuthService()
 
 export default {
   name: 'LoginModal',
   components: { Close },
   props: {
     isOpen: { type: Boolean, required: true },
-    isSubmitting: { type: Boolean, default: false },
   },
 
-  emits: ['close', 'submit'],
+  emits: ['close', 'login-success'],
 
   data() {
     return {
+      isLogin: true,
+      isSubmitting: false,
       formData: {
         username: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
       },
       error: '',
     }
@@ -33,19 +40,57 @@ export default {
       }
     },
 
+    toggleMode() {
+      this.isLogin = !this.isLogin
+      this.errorMessage = ''
+    },
+
     resetForm() {
-      this.formData.username = ''
+      this.formData = {
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+      }
+      this.isLogin = true
       this.error = ''
     },
 
-    submitLogin() {
-      const username = this.formData.username.trim()
+    async handleSubmit() {
+      this.isSubmitting = true
+      this.error = ''
 
-      if (!username) {
-        this.error = 'Please enter a username'
-        return
+      try {
+        let user
+        if (this.isLogin) {
+          user = await authService.login(this.formData.email.trim(), this.formData.password)
+
+          this.$emit('login-success', user)
+          this.closeModal()
+        } else {
+          if (this.formData.password !== this.formData.confirmPassword) {
+            this.error = 'Passwords do not match'
+            this.isSubmitting = false
+            return
+          }
+
+          await authService.register(
+            this.formData.username.trim(),
+            this.formData.email.trim(),
+            this.formData.password,
+          )
+
+          this.resetForm()
+        }
+      } catch (error) {
+        console.error('Auth error:', error)
+        if (!this.error)
+          this.error = this.isLogin
+            ? 'Email and password combination are invalid.'
+            : 'Error while registering, please try again'
+      } finally {
+        this.isSubmitting = false
       }
-      this.$emit('submit', { username })
     },
   },
 }

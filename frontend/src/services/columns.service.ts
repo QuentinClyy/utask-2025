@@ -1,24 +1,21 @@
+import { authFetch } from '../util/http.util'
+
 export class ColumnsService {
   private readonly baseURL: string
 
   constructor() {
-    this.baseURL = import.meta.env.VITE_APP_API_URL + '/lists'
+    this.baseURL = import.meta.env.VITE_APP_API_URL + '/columns'
   }
 
   async getColumnsByBoardId(boardId: string) {
-    const cachedData = this.getColumnsFromCache(boardId)
-
-    if (cachedData) return cachedData
-
-    const response = await fetch(`${this.baseURL}/board/${boardId}`, {})
+    const response = await authFetch(`${this.baseURL}/board/${boardId}`, {})
 
     const data = await response.json()
-    this.cacheData(boardId, data.data)
     return data.data
   }
 
   async createColumn(payload: any, boardId: string) {
-    const response = await fetch(`${this.baseURL}`, {
+    const response = await authFetch(`${this.baseURL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -37,7 +34,7 @@ export class ColumnsService {
   }
 
   async updateColumnById(column: any) {
-    const response = await fetch(`${this.baseURL}/${column.id}`, {
+    const response = await authFetch(`${this.baseURL}/${column.id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -55,7 +52,7 @@ export class ColumnsService {
   }
 
   async deleteColumnById(columnId: string) {
-    const response = await fetch(`${this.baseURL}/${columnId}`, {
+    const response = await authFetch(`${this.baseURL}/${columnId}`, {
       method: 'DELETE',
     })
 
@@ -64,16 +61,5 @@ export class ColumnsService {
     }
 
     return await response.json()
-  }
-
-  getColumnsFromCache(boardId: string) {
-    const cachedData = localStorage.getItem(boardId)
-    const parsedData = cachedData ? JSON.parse(cachedData) : null
-
-    return parsedData ?? null
-  }
-
-  cacheData(boardId: string, columns: any[]) {
-    localStorage.setItem(boardId, JSON.stringify(columns))
   }
 }

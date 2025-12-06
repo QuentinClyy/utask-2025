@@ -3,7 +3,7 @@
     v-if="isOpen"
     class="fixed inset-0 z-60 grid place-items-center bg-black/10 backdrop-blur-sm"
   >
-    <div class="absolute inset-0 bg-black/50" @click="closeLogin"></div>
+    <div class="absolute inset-0 bg-black/50" @click="closeModal"></div>
 
     <div
       class="relative z-10 w-[92%] max-w-md rounded-2xl border border-gray-200/70 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 shadow-2xl"
@@ -11,42 +11,131 @@
       aria-modal="true"
       aria-label="Login"
     >
-      <div
-        class="flex items-center justify-between border-b border-gray-200/70 dark:border-zinc-800"
+      <button
+        class="absolute right-4 top-4 rounded-lg dark:border-zinc-700 px-1 py-1 text-sm hover:bg-gray-100/50 dark:hover:bg-zinc-800 cursor-pointer"
+        @click="closeModal"
+        :disabled="isSubmitting"
+        aria-label="Close"
       >
-        <h2 class="mt-2 font-semibold text-gray-900 dark:text-zinc-100">Login</h2>
-        <button
-          class="rounded-lg border border-gray-300/80 dark:border-zinc-700 px-1 py-1 text-sm hover:bg-gray-100/50 dark:hover:bg-zinc-800 cursor-pointer"
-          @click="closeModal"
-          :disabled="isSubmitting"
-          aria-label="Close"
-        >
-          <close />
-        </button>
+        <close />
+      </button>
+
+      <div class="p-6">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+          {{ isLogin ? 'Log In' : 'Sign up' }}
+        </h2>
+        <form class="space-y-3" @submit.prevent="handleSubmit">
+          <!-- Name (Register only) -->
+          <div v-if="!isLogin">
+            <label
+              for="auth-name"
+              class="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2"
+            >
+              Nom <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="auth-name"
+              type="text"
+              v-model="formData.username"
+              placeholder="ex: SamuelCutter1995"
+              required
+              class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm transition focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-rose-400"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label
+              for="auth-email"
+              class="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2"
+            >
+              Courriel <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="auth-email"
+              type="text"
+              v-model="formData.email"
+              required
+              class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm transition focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-rose-400"
+              placeholder="exemple@email.com"
+            />
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label
+              for="auth-password"
+              class="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2"
+            >
+              Mot de passe <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="auth-password"
+              type="password"
+              v-model="formData.password"
+              required
+              class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm transition focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-rose-400"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <!-- Confirm Password -->
+          <div v-if="!isLogin">
+            <label
+              for="auth-confirm-password"
+              class="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2"
+            >
+              Mot de passe <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="auth-confirm-password"
+              type="password"
+              v-model="formData.confirmPassword"
+              required
+              class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm transition focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:focus:border-rose-400"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <!-- Error Message -->
+          <div
+            v-if="error"
+            class="rounded-lg bg-rose-50 p-3 text-sm text-rose-600 dark:bg-rose-900/20 dark:text-rose-400"
+          >
+            {{ error }}
+          </div>
+
+          <!-- Toggle Mode -->
+          <div class="text-sm text-center text-gray-600 dark:text-zinc-400">
+            {{ isLogin ? 'New to UTask?' : 'Already a UTasker?' }}
+            <button
+              type="button"
+              class="font-medium text-rose-600 hover:text-rose-500 dark:text-rose-400 dark:hover:text-rose-300 cursor-pointer"
+              @click="toggleMode"
+            >
+              {{ isLogin ? "Sign Up" : 'Log In' }}
+            </button>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="flex gap-3 pt-2">
+            <button
+              type="button"
+              @click="closeModal"
+              class="flex-1 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              :disabled="isSubmitting"
+              class="flex-1 rounded-xl bg-gradient-to-r from-rose-500 to-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-rose-600 hover:to-rose-700 hover:shadow-md disabled:from-gray-300 disabled:to-gray-300 disabled:cursor-not-allowed dark:disabled:from-zinc-700 dark:disabled:to-zinc-700 cursor-pointer"
+            >
+              {{ isSubmitting ? 'Loading...' : isLogin ? 'Log In' : "Sign Up" }}
+            </button>
+          </div>
+        </form>
       </div>
-
-      <form class="pt-4 space-y-3" @submit.prevent="submitLogin">
-        <label class="block">
-          <span class="mb-1 block text-sm text-gray-700 dark:text-zinc-300">Username</span>
-          <input
-            v-model.trim="formData.username"
-            autocomplete="username"
-            placeholder="ex: SamuelCutter1995"
-            class="w-full rounded-xl border border-gray-300/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900 dark:text-zinc-100"
-            :disabled="isSubmitting"
-          />
-        </label>
-
-        <p v-if="error" class="text-sm text-red-600 dark:text-red-400">{{ error }}</p>
-
-        <button
-          type="submit"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 cursor-pointer"
-          :disabled="isSubmitting"
-        >
-          {{ submitting ? 'Signing in_' : 'Sign in' }}
-        </button>
-      </form>
     </div>
   </div>
 </template>
